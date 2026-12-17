@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WatchSchedule } from './WatchSchedule.js';
+import type { Isco6223SchemeEntry } from './Isco6223SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CatchRecord {
+export namespace Isco6223Receipt {
   export type PropertyKeys =
-    | 'catchDate'
-    | 'catchZone'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'speciesCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'weightKg';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly loggedWatch: $SingleLinkAccessor<WatchSchedule>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco6223SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatchDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catchDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CatchZone'
-     */
-    readonly catchZone: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace CatchRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,15 +70,39 @@ export namespace CatchRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpeciesCode'
+     *   display name: 'ReceiptId'
      */
-    readonly speciesCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace CatchRecord {
     /**
      *   property status: active
      *
-     *   display name: 'WeightKg'
+     *   display name: 'VerifiedAt'
      */
-    readonly weightKg: $PropType['double'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CatchRecord, CatchRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6223Receipt, Isco6223Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CatchRecord.Props = keyof CatchRecord.Props,
-  > = $Osdk.Instance<CatchRecord, OPTIONS, K>;
+    K extends keyof Isco6223Receipt.Props = keyof Isco6223Receipt.Props,
+  > = $Osdk.Instance<Isco6223Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CatchRecord.Props = keyof CatchRecord.Props,
+    K extends keyof Isco6223Receipt.Props = keyof Isco6223Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CatchRecord extends $ObjectTypeDefinition {
+export interface Isco6223Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CatchRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco6223Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CatchRecord.ObjectSet;
-    props: CatchRecord.Props;
-    linksType: CatchRecord.Links;
-    strictProps: CatchRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CatchRecord';
-    description: 'A logged record of fish catch during a fishing operation, supporting transparency and audit requirements.';
-    displayName: 'Catch Record';
+    objectSet: Isco6223Receipt.ObjectSet;
+    props: Isco6223Receipt.Props;
+    linksType: Isco6223Receipt.Links;
+    strictProps: Isco6223Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco6223Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-6223.';
+    displayName: 'ISCO-6223 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface CatchRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      loggedWatch: $ObjectMetadata.Link<WatchSchedule, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco6223SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CatchDate'
+       *   display name: 'CanonicalTargetId'
        */
-      catchDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CatchZone'
-       */
-      catchZone: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface CatchRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,15 +205,39 @@ export interface CatchRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpeciesCode'
+       *   display name: 'ReceiptId'
        */
-      speciesCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface CatchRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WeightKg'
+       *   display name: 'VerifiedAt'
        */
-      weightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CatchRecord';
+    rid: 'ri.Isco6223Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CatchRecord = {
+export const Isco6223Receipt = {
   type: 'object',
-  apiName: 'CatchRecord',
+  apiName: 'Isco6223Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CatchRecord',
+    rid: 'ri.Isco6223Receipt',
   },
-} satisfies CatchRecord & { internalDoNotUseMetadata: { rid: string } } as CatchRecord;
+} satisfies Isco6223Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco6223Receipt;
