@@ -1,22 +1,16 @@
-export {
-  assignCrewToWatch,
-  deactivateVessel,
-  escalateGovernorApproval,
-  logCatchRecord,
-  placeSupplyOrder,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  CatchRecord,
-  CrewMember,
-  FishingVessel,
-  SupplyOrder,
-  WatchSchedule,
+  RepositoryAnchor,
+  Isco6223ConceptNode,
+  Isco6223CrosswalkEdge,
+  Isco6223Receipt,
+  Isco6223SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
